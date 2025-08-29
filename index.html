@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Estudos Interativo - GCM Cariré</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        .topic-button {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .topic-button.completed {
+            background-color: #16a34a; /* bg-green-600 */
+            color: white;
+        }
+        .topic-button.completed .topic-text {
+            text-decoration: line-through;
+        }
+        .progress-bar-inner {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-200 p-4 sm:p-6 md:p-8">
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white">Plano de Estudos Interativo</h1>
+            <p class="text-lg text-gray-400 mt-2">Concurso Guarda Civil Municipal - Cariré/CE</p>
+        </header>
+
+        <!-- Seção do Cronograma Semanal -->
+        <div class="bg-gray-800 rounded-xl p-6 mb-10 shadow-lg">
+            <h2 class="text-2xl font-semibold mb-4 text-white flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-blue-400"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Cronograma Semanal
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-700/50">
+                        <tr>
+                            <th class="p-3 rounded-tl-lg">Dia</th>
+                            <th class="p-3">Bloco 1 (13:30 - 15:30)</th>
+                            <th class="p-3 rounded-tr-lg">Bloco 2 (15:45 - 17:45)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-700">
+                            <td class="p-3 font-medium">Segunda-feira</td>
+                            <td class="p-3">Língua Portuguesa</td>
+                            <td class="p-3">Noções de Direito</td>
+                        </tr>
+                        <tr class="border-b border-gray-700">
+                            <td class="p-3 font-medium">Terça-feira</td>
+                            <td class="p-3">Matemática</td>
+                            <td class="p-3">Conhecimentos Específicos</td>
+                        </tr>
+                        <tr class="border-b border-gray-700">
+                            <td class="p-3 font-medium">Quarta-feira</td>
+                            <td class="p-3">Língua Portuguesa</td>
+                            <td class="p-3">Noções de Informática</td>
+                        </tr>
+                        <tr class="border-b border-gray-700">
+                            <td class="p-3 font-medium">Quinta-feira</td>
+                            <td class="p-3">Matemática</td>
+                            <td class="p-3">Conhecimentos Específicos</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Sexta-feira</td>
+                            <td class="p-3">Conhecimentos sobre o Município</td>
+                            <td class="p-3">Revisão Geral da Semana</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Seção de Checklist das Disciplinas -->
+        <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Os cards das disciplinas serão inseridos aqui pelo JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const subjects = [
+            {
+                title: "1. Língua Portuguesa",
+                topics: [
+                    "Compreensão e Interpretação de Textos",
+                    "Tipos e Gêneros Textuais",
+                    "Estrutura Textual, Coesão e Coerência",
+                    "Variação Linguística e Adequação",
+                    "Norma Culta: Ortografia e Acentuação",
+                    "Norma Culta: Crase e Pontuação",
+                    "Norma Culta: Concordância e Regência",
+                    "Semântica: Sentido e Emprego dos Vocábulos",
+                    "Fonologia: Fonemas, Sílabas e Encontros",
+                    "Morfologia: Classes de Palavras e Funções",
+                    "Sintaxe: Termos da Oração e Período Composto",
+                    "Figuras de Linguagem e Reescrita de Frases"
+                ]
+            },
+            {
+                title: "2. Noções de Direito Administrativo e Constitucional",
+                topics: [
+                    "Adm. Pública: Princípios, Poderes e Atos",
+                    "Licitações, Contratos e Serviços Públicos",
+                    "Agentes Públicos e Improbidade Administrativa",
+                    "CF: Princípios Fundamentais (arts. 1º ao 4º)",
+                    "CF: Direitos e Deveres Individuais e Coletivos (art. 5º)",
+                    "CF: Direitos Sociais (arts. 6º ao 11)",
+                    "CF: Nacionalidade (arts. 12 e 13)",
+                    "CF: Direitos Políticos (arts. 14 ao 16)",
+                    "CF: Organização Político-Administrativa (arts. 18 e 19)",
+                    "CF: Municípios (arts. 29 ao 31)",
+                    "CF: Administração Pública (arts. 37 ao 41)"
+                ]
+            },
+            {
+                title: "3. Noções de Informática",
+                topics: [
+                    "SO: Fundamentos, Gerenciamento de Arquivos e Pastas",
+                    "SO: Arquitetura, Backup e Sistemas (Ubuntu/Windows)",
+                    "Aplicativos de Escritório: Edição de Textos e Planilhas",
+                    "Aplicativos de Escritório: Apresentações e Banco de Dados",
+                    "Redes: Fundamentos de Internet e Intranet",
+                    "Internet: Navegação, Busca e Redes Sociais",
+                    "Navegadores: Edge, Firefox e Chrome",
+                    "Correio Eletrônico: Fundamentos e Aplicativos",
+                    "Comunicação: WhatsApp, Telegram, Skype, Discord",
+                    "Computação em Nuvem: Fundamentos, IaaS, PaaS, SaaS",
+                    "Segurança da Informação: Princípios e Procedimentos",
+                    "Malwares e Aplicativos de Segurança (Antivírus, Firewall)"
+                ]
+            },
+            {
+                title: "4. Matemática",
+                topics: [
+                    "Raciocínio Lógico e Noções de Lógica",
+                    "Conjuntos Numéricos e Operações Fundamentais",
+                    "Resolução de Problemas",
+                    "Regra de Três Simples e Porcentagem",
+                    "Geometria Básica",
+                    "Sistema Monetário Brasileiro",
+                    "Sistema de Medidas",
+                    "Fundamentos de Estatística"
+                ]
+            },
+            {
+                title: "5. Conhecimentos sobre o Município",
+                topics: [
+                    "História de CARIRÉ",
+                    "Aspectos Geográficos e Municípios Vizinhos",
+                    "Emancipação e Fundação da Cidade",
+                    "Lei Orgânica da Cidade",
+                    "Administração e Fatores Econômicos",
+                    "Datas Comemorativas e Aspectos Gerais"
+                ]
+            },
+            {
+                title: "6. GCM – Conhecimentos Específicos",
+                topics: [
+                    "Noções de Direito Administrativo (Estado, Governo, Ato)",
+                    "Noções de Direito Constitucional (Arts. 1-4, 5-11, etc.)",
+                    "Direito Penal: Crimes contra a Pessoa e Patrimônio",
+                    "Direito Penal: Crimes contra a Adm. Pública",
+                    "Lei 13.022/14 (Estatuto Geral das Guardas)",
+                    "Lei 10.826/03 (Estatuto do Desarmamento)",
+                    "Lei 13.869/19 (Abuso de Autoridade)",
+                    "Lei 8.069/90 (ECA)",
+                    "Lei 11.343/06 (Lei de Drogas)",
+                    "Lei 11.340/06 (Lei Maria da Penha)",
+                    "Lei 10.741/03 (Estatuto do Idoso)",
+                    "Lei 12.288/10 (Estatuto da Igualdade Racial)",
+                    "Lei 13.146/15 (Estatuto da Pessoa com Deficiência)",
+                    "Lei 12.852/13 (Estatuto da Juventude)",
+                    "Lei 7.716/89 (Crimes de Preconceito)",
+                    "Lei 6.683/79 (Lei da Anistia)",
+                    "Lei 9.474/97 (Estatuto dos Refugiados)",
+                    "Decretos 591/92 e 592/92 (Pactos de Direitos)",
+                    "Lei 12.986/14 (Conselho Nacional de Direitos Humanos)",
+                    "Lei Comp. Municipal nº 846/23 (Organização da GCM)",
+                    "Decreto Municipal nº 13/24 (Regimento Disciplinar)",
+                    "Direitos Humanos: Declarações e Convenções"
+                ]
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const subjectsGrid = document.getElementById('subjects-grid');
+            const progressData = JSON.parse(localStorage.getItem('studyProgressGCMCarire')) || {};
+
+            subjects.forEach((subject, subjectIndex) => {
+                const card = document.createElement('div');
+                card.className = 'bg-gray-800 rounded-xl p-6 shadow-lg flex flex-col';
+                card.dataset.subjectIndex = subjectIndex;
+
+                let topicsHtml = '';
+                subject.topics.forEach((topic, topicIndex) => {
+                    const topicId = `s${subjectIndex}-t${topicIndex}`;
+                    const isCompleted = progressData[topicId] === true;
+                    topicsHtml += `
+                        <div class="topic-button ${isCompleted ? 'completed' : ''} bg-gray-700/50 hover:bg-gray-600/50 cursor-pointer p-3 rounded-lg flex items-center mb-2" data-topic-id="${topicId}">
+                            <div class="w-5 h-5 rounded-full border-2 border-gray-400 flex-shrink-0 mr-3 flex items-center justify-center">
+                                ${isCompleted ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                            </div>
+                            <span class="topic-text flex-1">${topic}</span>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-semibold text-white">${subject.title}</h3>
+                            <span class="progress-text text-sm font-medium text-blue-300">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5 mb-4">
+                            <div class="progress-bar-inner bg-blue-500 h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <div class="space-y-2">
+                            ${topicsHtml}
+                        </div>
+                    </div>
+                `;
+                subjectsGrid.appendChild(card);
+            });
+
+            function updateProgress() {
+                document.querySelectorAll('[data-subject-index]').forEach(card => {
+                    const totalTopics = card.querySelectorAll('.topic-button').length;
+                    const completedTopics = card.querySelectorAll('.topic-button.completed').length;
+                    const percentage = totalTopics > 0 ? (completedTopics / totalTopics) * 100 : 0;
+                    
+                    const progressBar = card.querySelector('.progress-bar-inner');
+                    progressBar.style.width = `${percentage}%`;
+
+                    const progressText = card.querySelector('.progress-text');
+                    progressText.textContent = `${percentage.toFixed(0)}%`;
+                });
+            }
+
+            function saveProgress() {
+                const currentProgress = {};
+                document.querySelectorAll('.topic-button.completed').forEach(btn => {
+                    currentProgress[btn.dataset.topicId] = true;
+                });
+                localStorage.setItem('studyProgressGCMCarire', JSON.stringify(currentProgress));
+            }
+
+            subjectsGrid.addEventListener('click', (e) => {
+                const topicButton = e.target.closest('.topic-button');
+                if (topicButton) {
+                    topicButton.classList.toggle('completed');
+                    const checkmarkContainer = topicButton.querySelector('.border-2');
+                    if (topicButton.classList.contains('completed')) {
+                        checkmarkContainer.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    } else {
+                        checkmarkContainer.innerHTML = '';
+                    }
+                    updateProgress();
+                    saveProgress();
+                }
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
+
